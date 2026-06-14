@@ -1,0 +1,188 @@
+/* PAGE-SPECIFIC STYLE OVERRIDES */
+
+/* ==========================================
+   Homepage (Pillars Grid)
+   ========================================== */
+.pillars-section {
+    padding: 80px 0 140px;
+    background-color: var(--white);
+}
+
+.pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.pillar-card {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: var(--white);
+    border-radius: var(--border-radius-sm);
+    transition: all var(--transition-speed) ease;
+}
+
+.pillar-card:hover {
+    transform: translateY(-5px);
+}
+
+.pillar-card .icon-wrapper {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pillar-card .icon-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.pillar-card h4 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--dark-neutral);
+    line-height: 1.4;
+}
+
+@media (max-width: 991px) {
+    .pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 575px) {
+    .pillars-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   Bankgegevens Layout
+   ========================================== */
+.bank-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.bank-card {
+    background-color: var(--light-grey);
+    border-radius: var(--border-radius-sm);
+    padding: 30px;
+    border-left: 5px solid var(--primary-color);
+}
+
+.bank-card h4 {
+    margin-bottom: 15px;
+    color: var(--dark-neutral);
+}
+
+.bank-card p {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.bank-card strong {
+    color: var(--dark-neutral);
+}
+
+@media (max-width: 991px) {
+    .bank-cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   Contact Page Layout
+   ========================================== */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 50px;
+}
+
+.contact-info {
+    padding-right: 20px;
+}
+
+.contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.contact-info-item .icon {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-right: 20px;
+    width: 25px;
+    text-align: center;
+    margin-top: 5px;
+}
+
+.contact-info-item h4 {
+    margin-bottom: 5px;
+    font-size: 1.2rem;
+}
+
+@media (max-width: 991px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    .contact-info {
+        padding-right: 0;
+        margin-bottom: 40px;
+    }
+}
+
+/* ==========================================
+   General Info Layouts (Wat doet ICEC / EVC / Onderwijs)
+   ========================================== */
+.info-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    margin-bottom: 80px;
+}
+
+.info-block:last-child {
+    margin-bottom: 0;
+}
+
+.info-block.reverse {
+    direction: rtl;
+}
+
+.info-block.reverse * {
+    direction: ltr;
+}
+
+.info-block-text {
+    padding: 20px 0;
+}
+
+.info-block-image {
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+    box-shadow: var(--box-shadow-medium);
+}
+
+.info-block-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+@media (max-width: 767px) {
+    .info-block, .info-block.reverse {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="nl-NL">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klachtenformulier – ICEC</title>
+    <link rel="shortcut icon" href="assets/images/logo.png" type="image/x-icon" />
+    
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+    <div id="Wrapper">
+        <!-- Header Section -->
+        <header id="Header">
+            <div id="Top_bar">
+                <div class="container">
+                    <!-- Logo -->
+                    <div class="logo">
+                        <a href="index.html" title="ICEC">
+                            <img src="assets/images/logo.png" alt="ICEC Logo">
+                        </a>
+                    </div>
+                    
+                    <!-- Navigation Menu -->
+                    <div class="menu_wrapper">
+                        <a class="responsive-menu-toggle" href="#" aria-label="mobile menu">☰</a>
+                        <nav id="menu" role="navigation" aria-expanded="false" aria-label="Main menu">
+                            <ul id="menu-main-menu" class="menu menu-main">
+                                <li class="menu-item"><a href="index.html"><span>Home</span></a></li>
+                                <li class="menu-item menu-item-has-children current-menu-ancestor">
+                                    <a href="#"><span>ExamenInfo</span></a>
+                                    <ul class="sub-menu">
+                                        <li><a href="aanmeldingsformulier.html"><span>Aanmeldingsformulier</span></a></li>
+                                        <li class="current-menu-item"><a href="klachtenformulier.html"><span>Klachtenformulier</span></a></li>
+                                        <li><a href="examendata-curacao.html"><span>Examendata Curaçao</span></a></li>
+                                        <li><a href="examendata-aruba.html"><span>Examendata Aruba</span></a></li>
+                                        <li><a href="examendata-bonaire.html"><span>Examendata Bonaire</span></a></li>
+                                        <li><a href="examendata-sxm.html"><span>Examendata Sint Maarten</span></a></li>
+                                        <li class="menu-item-has-children">
+                                            <a href="examentarieven.html"><span>Examentarieven</span></a>
+                                            <ul class="sub-menu">
+                                                <li><a href="examentarieven.html"><span>Examentarieven</span></a></li>
+                                                <li><a href="bankgegevens.html"><span>Bankgegevens</span></a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a href="restitutie.html"><span>Restitutie & Annuleringskosten</span></a></li>
+                                    </ul>
+                                </li>
+                                <li class="menu-item menu-item-has-children">
+                                    <a href="#"><span>Training & Opleidingen</span></a>
+                                    <ul class="sub-menu">
+                                        <li><a href="training.html"><span>Training & Opleidingen</span></a></li>
+                                        <li><a href="evc.html"><span>EVC</span></a></li>
+                                        <li><a href="onderwijs.html"><span>Onderwijs</span></a></li>
+                                    </ul>
+                                </li>
+                                <li class="menu-item menu-item-has-children">
+                                    <a href="#"><span>Over ons</span></a>
+                                    <ul class="sub-menu">
+                                        <li><a href="over-ons.html"><span>Over ICEC</span></a></li>
+                                        <li><a href="projecten.html"><span>Projecten</span></a></li>
+                                    </ul>
+                                </li>
+                                <li class="menu-item"><a href="contact.html"><span>Contact</span></a></li>
+                            </ul>
+                        </nav>
+                    </div>
+
+                    <!-- Header CTA Button -->
+                    <div class="top_bar_right">
+                        <a href="aanmeldingsformulier.html" class="button action_button">AANMELDEN EXAMEN</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main id="Content">
+            
+            <!-- Subheader Banner Section (with Overlay) -->
+            <section class="subheader-banner bg-dark text-center" style="background-image: url('assets/images/overlay.png'); background-repeat: no-repeat; background-position: center; background-size: cover; padding: 80px 0;">
+                <div class="container">
+                    <h6 style="color: var(--primary-color); letter-spacing: 2px; margin-bottom: 15px;">● KLACHTEN</h6>
+                    <h1>Klachten<span class="themecolor">formulier</span></h1>
+                    <h5 style="color: rgba(255, 255, 255, 0.8); max-width: 800px; margin: 20px auto 0; font-weight: 400; line-height: 1.6;">
+                        Heeft u een klacht over een examen? Gebruik dit formulier om uw klacht officieel in te dienen.
+                    </h5>
+                </div>
+            </section>
+
+            <!-- Form Section -->
+            <section class="bg-white" style="padding: 80px 0;">
+                <div class="container" style="max-width: 750px;">
+                    <div class="form-container">
+                        
+                        <!-- Success dialog -->
+                        <div id="complaint-success" class="success-dialog">
+                            <i class="success-icon">✓</i>
+                            <h3 style="margin-top: 20px;">Klacht Ingediend</h3>
+                            <p>Hartelijk dank. Uw klacht is in goede orde ontvangen en wordt in behandeling genomen. U ontvangt zo spoedig mogelijk een reactie.</p>
+                            <button type="button" class="button button_theme button_size_2" onclick="resetComplaintForm()">Nieuwe klacht indienen</button>
+                        </div>
+                        
+                        <form id="complaint-form" onsubmit="handleComplaintSubmit(event)" novalidate>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="voornaam">Voornaam <span class="required">*</span></label>
+                                    <input type="text" id="voornaam" required placeholder="Uw voornaam">
+                                </div>
+                                <div class="form-group">
+                                    <label for="achternaam">Achternaam <span class="required">*</span></label>
+                                    <input type="text" id="achternaam" required placeholder="Uw achternaam">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">E-mailadres <span class="required">*</span></label>
+                                <input type="email" id="email" required placeholder="bijvoorbeeld@domein.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="examendatum">Datum Examen <span class="required">*</span></label>
+                                <input type="date" id="examendatum" required>
+                                <div style="font-size: 0.85rem; color: var(--dark-grey); margin-top: 8px; line-height: 1.5;">
+                                    💡 <em>Klachten met betrekking tot een examen kunnen uitsluitend binnen 24 uur worden ingediend middels dit formulier. Er bestaat geen mogelijkheid om een examendatum te kiezen van meer dan 48 uur.</em>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="klacht">Uw klacht <span class="required">*</span></label>
+                                <textarea id="klacht" required placeholder="Beschrijf uw klacht zo nauwkeurig mogelijk..." rows="8"></textarea>
+                            </div>
+                            
+                            <!-- Bevestiging Checkbox -->
+                            <div class="form-group" style="margin-top: 30px;">
+                                <div class="checkbox-item" style="align-items: flex-start; gap: 10px;">
+                                    <input type="checkbox" id="bevestiging" required style="margin-top: 5px; width: 20px; height: 20px; accent-color: var(--primary-color);">
+                                    <label for="bevestiging" style="font-weight: 500; font-size: 0.95rem; line-height: 1.5; color: var(--dark-neutral);">
+                                        Ik heb dit formulier naar waarheid ingevuld en geef toestemming voor het verwerken van de gegevens die in dit formulier staan. <span class="required">*</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Mock Recaptcha UI -->
+                            <div class="form-group" style="margin: 30px 0 35px;">
+                                <label>Veiligheidsverificatie</label>
+                                <div style="display: flex; align-items: center; gap: 15px; background-color: var(--light-grey); padding: 15px; border-radius: var(--border-radius-sm); border: 1px solid var(--border-color); width: fit-content;">
+                                    <input type="checkbox" id="captcha-check" required style="width: 22px; height: 22px; cursor: pointer; accent-color: var(--primary-color);">
+                                    <label for="captcha-check" style="margin-bottom: 0; cursor: pointer; font-weight: 500; font-size: 0.9rem;">Ik ben geen robot</label>
+                                    <img src="https://www.gstatic.com/recaptcha/api2/logo_48.png" alt="reCAPTCHA" style="height: 30px; margin-left: 20px;">
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="button button_theme" style="width: 100%;">VERSTUREN</button>
+                        </form>
+                        
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer Section -->
+        <footer id="Footer">
+            <div class="container text-center">
+                <div class="copyright">
+                    Copyright © 2026 ICEC B.V. - Alle rechten voorbehouden.
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Mobile Navigation Drawer Overlay slide-in -->
+    <div id="body_overlay"></div>
+    <div id="Side_slide" class="right dark">
+        <div class="close-wrapper">
+            <a href="#" class="close">✕</a>
+        </div>
+        <div class="extras">
+            <a href="aanmeldingsformulier.html" class="button action_button">AANMELDEN EXAMEN</a>
+        </div>
+        <div class="menu_wrapper">
+            <!-- Mobile Menu cloned dynamically via main.js -->
+        </div>
+    </div>
+
+    <!-- JS Scripts -->
+    <script src="assets/js/main.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Business Logic: restrict date range to 48 hours ago max, and today max
+            const dateInput = document.getElementById('examendatum');
+            if (dateInput) {
+                const today = new Date();
+                const minDate = new Date(today.getTime() - (2 * 24 * 60 * 60 * 1000));
+                
+                const formatDate = (date) => {
+                    const y = date.getFullYear();
+                    const m = String(date.getMonth() + 1).padStart(2, '0');
+                    const d = String(date.getDate()).padStart(2, '0');
+                    return `${y}-${m}-${d}`;
+                };
+                
+                dateInput.max = formatDate(today);
+                dateInput.min = formatDate(minDate);
+            }
+        });
+
+        function handleComplaintSubmit(event) {
+            event.preventDefault();
+            
+            const form = document.getElementById('complaint-form');
+            const voornaam = document.getElementById('voornaam').value.trim();
+            const achternaam = document.getElementById('achternaam').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const examendatum = document.getElementById('examendatum').value;
+            const klacht = document.getElementById('klacht').value.trim();
+            const bevestiging = document.getElementById('bevestiging').checked;
+            const captcha = document.getElementById('captcha-check').checked;
+            
+            if (!voornaam || !achternaam || !email || !examendatum || !klacht) {
+                alert('Vul alle verplichte velden (*) in.');
+                return;
+            }
+            
+            if (!bevestiging) {
+                alert('U moet bevestigen dat u het formulier naar waarheid heeft ingevuld.');
+                return;
+            }
+            
+            if (!captcha) {
+                alert('Bevestig alstublieft dat u geen robot bent.');
+                return;
+            }
+            
+            // Mock save to LocalStorage
+            const complaintData = {
+                voornaam,
+                achternaam,
+                email,
+                examendatum,
+                klacht,
+                timestamp: new Date().toISOString()
+            };
+            
+            let currentComplaints = JSON.parse(localStorage.getItem('icec_complaints') || '[]');
+            currentComplaints.push(complaintData);
+            localStorage.setItem('icec_complaints', JSON.stringify(currentComplaints));
+            
+            // Switch UI
+            form.style.display = 'none';
+            document.getElementById('complaint-success').style.display = 'block';
+        }
+        
+        function resetComplaintForm() {
+            document.getElementById('complaint-form').reset();
+            document.getElementById('complaint-form').style.display = 'block';
+            document.getElementById('complaint-success').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
